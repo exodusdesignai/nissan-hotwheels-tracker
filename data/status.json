@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-17T14:32:13+00:00",
+  "updated": "2026-12-17T14:33:52+00:00",
   "models_monitored": 110,
   "release_rows": 494,
   "error_count": 0,
   "errors": [],
-  "first_run": true
+  "first_run": false
 }
