@@ -25,6 +25,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -48,14 +51,17 @@ jobs:
       - name: Scan the wiki
         run: python tracker.py
 
-      - name: Commit updated history
+         - name: Commit updated history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data
+
           if ! git diff --cached --quiet; then
             git commit -m "Refresh Nissan family Wiki tracker"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi
 
       - name: Prepare discovery notification
