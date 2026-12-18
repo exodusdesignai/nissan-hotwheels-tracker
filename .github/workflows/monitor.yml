@@ -9,6 +9,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: hotwheels-monitor
@@ -29,6 +30,21 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Remember existing discoveries
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          f = Path("data/events.json")
+          events = json.loads(f.read_text()) if f.exists() else []
+          ids = [e["id"] for e in events]
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "previous_ids.json"
+          output.write_text(json.dumps(ids))
+          PY
+
       - name: Scan the wiki
         run: python tracker.py
 
@@ -41,6 +57,67 @@ jobs:
             git commit -m "Refresh Nissan family Wiki tracker"
             git push
           fi
+
+      - name: Prepare discovery notification
+        id: discoveries
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          previous = set(json.loads(
+              (temp / "previous_ids.json").read_text()
+          ))
+
+          events = json.loads(
+              Path("data/events.json").read_text()
+          )
+
+          new = [e for e in events if e["id"] not in previous]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"has_new={'true' if new else 'false'}\n")
+              f.write(f"count={len(new)}\n")
+
+          if new:
+              lines = [
+                  "# Nissan / Datsun / Infiniti Hot Wheels Updates",
+                  "",
+                  f"**{len(new)} new changes detected.**",
+                  "",
+              ]
+
+              for event in new:
+                  lines.extend([
+                      f"## {event['model']}",
+                      "",
+                      f"**Change:** {event['kind']}",
+                      "",
+                      f"**Details:** {event['detail']}",
+                      "",
+                      f"**Release information:** {event['row']}",
+                      "",
+                      f"[View Wiki page]({event['url']})",
+                      "",
+                      "---",
+                      "",
+                  ])
+
+              (temp / "discovery_summary.md").write_text(
+                  "\n".join(lines), encoding="utf-8"
+              )
+          PY
+
+      - name: Notify about new discoveries
+        if: steps.discoveries.outputs.has_new == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Hot Wheels Wiki: ${{ steps.discoveries.outputs.count }} new changes" \
+            --body-file "$RUNNER_TEMP/discovery_summary.md"
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
