@@ -1,5 +1,41 @@
 [
   {
+    "id": "a0e0ff77e4888c47b8",
+    "found": "2026-12-30T23:30:57+00:00",
+    "kind": "page_edited",
+    "model": "1994 NISMO 270R (S14)",
+    "row": "",
+    "detail": "Page edited outside detectable release rows",
+    "url": "https://hotwheels.fandom.com/wiki/1994_NISMO_270R_(S14)"
+  },
+  {
+    "id": "6ac60ea8402047d424",
+    "found": "2026-12-30T23:30:57+00:00",
+    "kind": "release_details_updated",
+    "model": "Datsun 620",
+    "row": " | 2021 | Hot Pickups Series (2021)|Hot Pickups<br>3/5 | Matte Grey | Black stripes, Black & White 73, Black Datsun & HW logos | Black<br>/<br>Plastic | Clear | Black | Yellow rim, Black 5SP | GRP25 | Malaysia | Base code(s): N49, N51, P01, P05 | File:GRP25-LOOSE.webp|75px",
+    "detail": "Previously:  | 2021 | Hot Pickups Series (2021)|Hot Pickups<br>3/5 | Matte Grey | Black stripes, Black & White 73, Black Datsun & HW logos | Black<br>/<br>Plastic | Clear | Black | Yellow rim, Black 5SP | GRP25 | Malaysia | Base code(s): N49, N51, P01, P05 | File:GRP25.jpg|75px",
+    "url": "https://hotwheels.fandom.com/wiki/Datsun_620"
+  },
+  {
+    "id": "305c36968cb5251bae",
+    "found": "2026-12-30T23:30:57+00:00",
+    "kind": "page_edited",
+    "model": "Nissan Skyline 2000GT-R LBWK",
+    "row": "",
+    "detail": "Page edited outside detectable release rows",
+    "url": "https://hotwheels.fandom.com/wiki/Nissan_Skyline_2000GT-R_LBWK"
+  },
+  {
+    "id": "44cfdb0778055b0f99",
+    "found": "2026-12-30T23:30:57+00:00",
+    "kind": "page_edited",
+    "model": "Nissan Stagea Autech version 260RS",
+    "row": "",
+    "detail": "Page edited outside detectable release rows",
+    "url": "https://hotwheels.fandom.com/wiki/Nissan_Stagea_Autech_version_260RS"
+  },
+  {
     "id": "91dcf0f457f07e0e18",
     "found": "2026-12-29T21:59:16+00:00",
     "kind": "possible_new_release",
