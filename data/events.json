@@ -1,5 +1,23 @@
 [
   {
+    "id": "3f1b5da9e9d91e8eba",
+    "found": "2026-12-31T21:57:27+00:00",
+    "kind": "page_edited",
+    "model": "LB-Silhouette WORKS GT Nissan 35GT-RR VER.2 (Hot Wheels XL)",
+    "row": "",
+    "detail": "Page edited outside detectable release rows",
+    "url": "https://hotwheels.fandom.com/wiki/LB-Silhouette_WORKS_GT_Nissan_35GT-RR_VER.2_(Hot_Wheels_XL)"
+  },
+  {
+    "id": "9ca021bb9b87463377",
+    "found": "2026-12-31T21:57:27+00:00",
+    "kind": "possible_new_release",
+    "model": "Nissan Skyline H/T 2000GT-X",
+    "row": " | 2017 | Tokyo Toy Show | White | None | White<br>/<br>Plastic | Light blue tint | Black | Chrome Rim, Black MC5 (muscle)|MC5 |  | Malaysia | Promotional car. Blank version made for the Tokyo Toy Show in Japan, June 3, 2017. Given to fans who signed up for the Jun Imai talk and used by visitors to color their own design. Same parts as the Nightburnerz release, but without graphics.<br>Base code(s): K21 | File:Nissan Skyline HT 2000GT-X 2017 Tokyo Toy Show.png|75x75px",
+    "detail": "New release-table row detected",
+    "url": "https://hotwheels.fandom.com/wiki/Nissan_Skyline_H%2FT_2000GT-X"
+  },
+  {
     "id": "a0e0ff77e4888c47b8",
     "found": "2026-12-30T23:30:57+00:00",
     "kind": "page_edited",
